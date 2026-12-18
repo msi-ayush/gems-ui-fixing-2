@@ -689,6 +689,33 @@
     padding-left: 15px !important;
     padding-right: 15px !important;
 }
+
+/* Every 7th option spans the full row: image left, content right */
+@media (min-width: 768px) {
+    .option-wide .card {
+        position: relative;
+        min-height: 300px;
+        padding-left: 50%;
+        justify-content: center;
+    }
+    .option-wide .card-img-top {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 50%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: var(--bs-card-inner-border-radius) 0 0 var(--bs-card-inner-border-radius);
+    }
+    .option-wide .gems-border {
+        display: none;
+    }
+    .option-wide .card .card-body {
+        flex: 0 0 auto;
+        height: auto;          /* overrides the fixed 450px from .home-options .card-body */
+        padding: 1.5rem 2.5rem !important;
+    }
+}
 </style>
 
     <div class="container">
@@ -834,7 +861,7 @@ Out-of-Hospital benefits subject to Specialist Referral Rules.<br>
                 </div>
             </div>
         </div>
-        <div class="col-md-4 mx-auto home-options">
+        <div class="col-12 mx-auto home-options option-wide">
             <div class="card" style="width: 100%">
                 <img src="./Compare Plans _ GEMS_files/onyx.png" class="card-img-top" alt="">
                 <div class="gems-border"></div>

@@ -17,9 +17,42 @@
 
     }
 	
+    <style>
+        /* Every 7th card spans the full row: image left, content right */
+        @@media (min-width: 768px) {
+            .option-wide .card {
+                position: relative;
+                min-height: 300px;
+                padding-left: 50%;
+                justify-content: center;
+            }
+            .option-wide .card-img-top {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 50%;
+                height: 100%;
+                object-fit: cover;
+                border-radius: var(--bs-card-inner-border-radius) 0 0 var(--bs-card-inner-border-radius);
+            }
+            .option-wide .gems-border {
+                display: none;
+            }
+            .option-wide .card .card-body {
+                flex: 0 0 auto;
+                height: auto;          /* overrides the fixed 450px from .home-options .card-body */
+                padding: 1.5rem 2.5rem !important;
+            }
+        }
+    </style>
+
+    int cardIndex = 0;
     foreach (var imageWithQuoteCards in Model.ImageWithQuoteListModel.ImageWithQuoteCards)
     {
-        <div class="col-md-4 mx-auto home-options">
+        cardIndex++;
+        // Pattern: 3 + 3 cards, then the 7th full width; repeats (8-10, 11-13, 14 full, ...)
+        bool isWideCard = cardIndex % 7 == 0;
+        <div class="@(isWideCard ? "col-12 option-wide" : "col-md-4") mx-auto home-options">
             <div class="card" style="width: 100%">
                 @RenderImage(imageWithQuoteCards, x => x.CardImage, new { @class = "card-img-top" })
                 <div class="gems-border"></div>

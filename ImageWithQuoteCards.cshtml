@@ -1,0 +1,54 @@
+﻿@using Gems.Feature.Callouts.Model
+@using Sitecore.Mvc
+@inherits Glass.Mapper.Sc.Web.Mvc.GlassView<ImageWithQuoteViewModel>
+
+
+
+@if (Model != null)
+{
+    bool OnlyCheckBox = false;
+	int btncount=1;
+
+    var renderingParameter = Sitecore.Mvc.Presentation.RenderingContext.CurrentOrNull;
+    if (renderingParameter != null)
+    {
+        var parms = renderingParameter.Rendering.Parameters;
+        OnlyCheckBox = Convert.ToBoolean(parms["OnlyCheckBox"]);
+
+    }
+	
+    foreach (var imageWithQuoteCards in Model.ImageWithQuoteListModel.ImageWithQuoteCards)
+    {
+        <div class="col-md-4 mx-auto home-options">
+            <div class="card" style="width: 100%">
+                @RenderImage(imageWithQuoteCards, x => x.CardImage, new { @class = "card-img-top" })
+                <div class="gems-border"></div>
+                <div class="card-body">
+                    <h3 class="card-title text-center @imageWithQuoteCards.Header.ToLower().Replace(' ','-')" style="font-weight: bold;">@Editable(imageWithQuoteCards, x => x.Header)</h3>
+                    <p class="card-text text-center">
+                    </p>
+                    <h5 class="text-center"><b class="fw-bold" style="font-size: 14px;">@Editable(imageWithQuoteCards, x => x.SubHeader)</b></h5>
+                    @Editable(imageWithQuoteCards, x => x.RTFDescription)
+                    <h5 style="font-size: 25px;" class="text-center"><b class="fw-bold">@Editable(imageWithQuoteCards, x => x.QuatedAmount)</b></h5>
+                    <p></p>
+                    @if (OnlyCheckBox)
+                    {
+
+                        <div class="form-check compare-checkbox" style="margin: 0 auto;">
+                            <label class="form-check-label"><input class="form-check-input" type="checkbox" name="optcheckbox" data-id="@imageWithQuoteCards.SitecoreID"><span>@Sitecore.Globalization.Translate.Text("Select")</span></label>
+                        </div>
+
+                    }
+                    else
+                    {
+                        <div style="margin: 0 auto; width: 60%">
+                            @RenderLink(imageWithQuoteCards, x => x.CTAGetQuote, new { @class = "btn btn-primary btn-round btn-block btn-circle", @role = "button", id = "calcu"+@btncount })
+                        </div>
+                        @RenderLink(imageWithQuoteCards, x => x.CTALearnMore, new { @class = "clearbtn btn border-none w-100 btn-circle" })
+                        btncount++;
+					}
+                </div>
+            </div>
+        </div>
+    }
+}

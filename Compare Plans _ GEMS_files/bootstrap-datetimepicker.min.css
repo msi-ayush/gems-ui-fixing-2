@@ -1,0 +1,221 @@
+﻿/**
+ * Bootstrap 5 DateTimePicker Styles
+ * Modern replacement for bootstrap-datetimepicker.min.css
+ */
+
+.bootstrap-datetimepicker-widget {
+    background-color: #fff;
+    border: 1px solid rgba(0, 0, 0, 0.175);
+    border-radius: 0.375rem;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+    min-width: 280px;
+    max-width: 320px;
+}
+
+    .bootstrap-datetimepicker-widget.dropdown-menu {
+        display: none;
+        padding: 0;
+    }
+
+        .bootstrap-datetimepicker-widget.dropdown-menu.show {
+            display: block;
+        }
+
+/* Datepicker Header */
+.datepicker-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-top-left-radius: 0.375rem;
+    border-top-right-radius: 0.375rem;
+}
+
+.datepicker-title {
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.datepicker-header .btn {
+    padding: 0.25rem 0.5rem;
+    text-decoration: none;
+}
+
+    .datepicker-header .btn:hover {
+        opacity: 0.8;
+    }
+
+/* Calendar */
+.datepicker-days table {
+    width: 100%;
+    margin-bottom: 0;
+}
+
+.datepicker-days th {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #6c757d;
+    padding: 0.5rem 0.25rem;
+}
+
+.datepicker-days td {
+    padding: 0.25rem;
+}
+
+    .datepicker-days td button {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        font-size: 0.875rem;
+        padding: 0;
+        border: 1px solid transparent;
+    }
+
+        .datepicker-days td button.btn-outline-secondary {
+            border-color: transparent;
+        }
+
+        .datepicker-days td button:hover {
+            background-color: #f8f9fa;
+            border-color: #dee2e6;
+        }
+
+        .datepicker-days td button.btn-primary {
+            background-color: #0d6efd;
+            border-color: #0d6efd;
+            color: #fff;
+        }
+
+        .datepicker-days td button.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-color: #667eea;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .datepicker-days td button.text-muted {
+            opacity: 0.5;
+        }
+
+/* Toolbar */
+.datepicker-toolbar {
+    background-color: #f8f9fa;
+    border-bottom-left-radius: 0.375rem;
+    border-bottom-right-radius: 0.375rem;
+}
+
+    .datepicker-toolbar .btn {
+        font-size: 0.875rem;
+    }
+
+/* Disabled states */
+.datepicker-days td button:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+/* Input group integration */
+.input-group.date .input-group-text {
+    background-color: #f8f9fa;
+    border: 1px solid #ced4da;
+    transition: all 0.15s ease-in-out;
+}
+
+    .input-group.date .input-group-text:hover {
+        background-color: #e9ecef;
+    }
+
+.input-group.date .form-control:focus + .input-group-text {
+    border-color: #86b7fe;
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+/* Today button highlight */
+.datepicker-toolbar .btn-outline-primary {
+    color: #0d6efd;
+    border-color: #0d6efd;
+}
+
+    .datepicker-toolbar .btn-outline-primary:hover {
+        background-color: #0d6efd;
+        color: #fff;
+    }
+
+/* Animation */
+.bootstrap-datetimepicker-widget.show {
+    animation: fadeIn 0.15s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+    .bootstrap-datetimepicker-widget {
+        min-width: 100%;
+        max-width: 100%;
+    }
+}
+
+/* Dark mode support (optional) */
+@media (prefers-color-scheme: dark) {
+    .bootstrap-datetimepicker-widget {
+        background-color: #212529;
+        border-color: #495057;
+        color: #f8f9fa;
+    }
+
+    .datepicker-days th {
+        color: #adb5bd;
+    }
+
+    .datepicker-days td button:hover {
+        background-color: #343a40;
+        border-color: #495057;
+    }
+
+    .datepicker-toolbar {
+        background-color: #343a40;
+        border-top-color: #495057;
+    }
+
+    .input-group.date .input-group-text {
+        background-color: #343a40;
+        border-color: #495057;
+        color: #f8f9fa;
+    }
+}
+
+/* Time picker (if needed in future) */
+.timepicker {
+    padding: 1rem;
+}
+
+.timepicker-hour,
+.timepicker-minute {
+    display: inline-block;
+    width: 60px;
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.timepicker-separator {
+    display: inline-block;
+    font-size: 1.5rem;
+    font-weight: 600;
+    padding: 0 0.5rem;
+}
+
+.timepicker-controls {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}

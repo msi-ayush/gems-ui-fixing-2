@@ -1,0 +1,64 @@
+﻿$("#btnSearch").on('click touch touchstart', function () {
+    var str = $("#searchInput").val();
+    if (str.length > 0) {
+        $('#btnSearch').removeClass('disabled');
+        window.location.replace("/search?t=" + encodeURIComponent(str));
+    } else if (str.length < 1) {
+        $('#btnSearch').addClass('disabled');
+        return false;
+    }
+});
+$(document).on('keypress', function (e) {
+    if (e.which == 13) {
+        var str = $("#searchInput").val();
+        if (str.length > 0) {
+            $('#btnSearch').removeClass('disabled');
+            window.location.replace("/search?t=" + encodeURIComponent(str));
+        } else if (str.length < 1) {
+            $('#btnSearch').addClass('disabled');
+            return false;
+        }
+    }
+});
+$('#searchInput').on('change keyup paste', function () {
+    var str = $("#searchInput").val();
+    if (str.length > 0) {
+        $('#btnSearch').removeClass('disabled');
+    } else if (str.length < 1) {
+        $('#btnSearch').addClass('disabled');
+    }
+});
+function openSearch() {
+    document.getElementById("myOverlay").style.display = "block";
+}
+
+function closeSearch() {
+    document.getElementById("myOverlay").style.display = "none";
+}
+
+function search() {
+}
+$('.province .dropdown-menu li').on('click touch touchstart', function () {
+    var getValue = $(this).text();
+    $('#submitSearch').click();
+    $('.province> .dropdown-select').html(getValue + '<span class="caret"></span>');
+
+});
+$('.town .dropdown-menu li').on('click touch touchstart touchend', function () {
+    var getValue = $(this).text();
+    $('#submitSearch').click();
+    $('.town> .dropdown-select').html(getValue + '<span class="caret"></span>');
+
+});
+
+$('.practice_type .dropdown-menu li').on('click touch touchstart', function () {
+    var getValue = $(this).text();
+    $('#submitSearch').click();
+    if (getValue.length > 30) {
+        $('.practice_type> .dropdown-select').html('<marquee style="width: 90%">' + getValue + '</marquee>' + '<span class="caret"></span>');
+    }
+    else {
+        $('.practice_type> .dropdown-select').html(getValue + '<span class="caret"></span>');
+    }
+});
+

@@ -1,0 +1,18 @@
+$(document).ready(function () {
+    $('#searchInput').on('keydown', function (e) {
+        if (e.key === 'Enter')  // the enter key
+        {
+            var str = $("#searchInput").val();
+            if (str.length > 0) {
+                console.log('yes');
+                $('#btnSearch').removeClass('disabled');
+                window.location.replace("/search?t=" + encodeURIComponent(str));
+            } else if (str.length < 1) {
+                $('#btnSearch').addClass('disabled');
+                return false;
+            }
+        }
+    });
+    
+});
+

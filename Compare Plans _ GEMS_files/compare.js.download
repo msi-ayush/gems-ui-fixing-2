@@ -1,0 +1,84 @@
+var selectedOptions = [];
+$("input[name = 'optcheckbox']").change(function () {
+  if ($(this).is(':checked')) {
+    console.log(selectedOptions.length);
+    // Do stuff
+    console.log($(this).data('id'));
+    if (selectedOptions.length > 0) {
+      $('.submit-options').removeClass('disabled');
+    }
+
+    if (selectedOptions.length > 1) {
+      console.log('Maximum reached');
+      var selectedItem = selectedOptions[0];
+      console.log(selectedOptions);
+      $('div.compare-checkbox').has("input[data-id='" + selectedItem + "']").removeClass("selected-option");
+      $('div.compare-checkbox').has("input[data-id='" + selectedItem + "']").children("label").children("span").removeClass("white");
+      $('div.compare-checkbox').has("input[data-id='" + selectedItem + "']").children("label").children("span").text("SELECT");
+      $("input[data-id='" + selectedItem + "']").attr("checked", false);
+      selectedOptions.splice(0, 1);
+    }
+    selectedOptions.push($(this).data('id'));
+
+    console.log(selectedOptions.length);
+
+    if (selectedOptions.length === 2) {
+      console.log('2')
+      $('.submit-options').removeClass('disabled');
+    }
+
+    console.log(selectedOptions);
+  } else {
+
+    console.log($(this).data('id'));
+
+
+    for (var i = 0; i < selectedOptions.length; i++) {
+      if (selectedOptions[i] === $(this).data('id')) {
+        selectedOptions.splice(i, 1);
+      }
+    }
+    console.log(selectedOptions);
+
+    console.log(selectedOptions.length);
+    if (selectedOptions.length < 2) {
+      $('.submit-options').addClass('disabled');
+    }
+  }
+});
+$(".select-on-focus").focus(function () {
+    $(this).select();
+});
+
+$('input:checkbox').change(function () {
+  if ($(this).is(":checked")) {
+    if ($('div.compare-checkbox').find("input[data-id='" + $(this).data('id') + "']").length !== 0) {
+      $('div.compare-checkbox').has("input[data-id='" + $(this).data('id') + "']").addClass("selected-option");
+      $('div.compare-checkbox').has("input[data-id='" + $(this).data('id') + "']").children("label").children("span").addClass("white");
+      $('div.compare-checkbox').has("input[data-id='" + $(this).data('id') + "']").children("label").children("span").text("SELECTED");
+    }
+  } else {
+    $('div.compare-checkbox').has("input[data-id='" + $(this).data('id') + "']").removeClass("selected-option");
+    $('div.compare-checkbox').has("input[data-id='" + $(this).data('id') + "']").children("label").children("span").removeClass("white");
+    $('div.compare-checkbox').has("input[data-id='" + $(this).data('id') + "']").children("label").children("span").text("SELECT");
+  }
+});
+
+$(".Compare").on('click', function () {
+    submitSelectedOptions();
+});
+
+function submitSelectedOptions() {
+    if (selectedOptions.length === 2) {
+        var result = { 'FirstChoice': '', 'SecondChoice': '' };
+        result.FirstChoice = selectedOptions[0];
+        result.SecondChoice = selectedOptions[1];
+        window.location.replace("/Compare/Compare-Result" + "?option1=" + result.FirstChoice + "&option2=" + result.SecondChoice);
+        return result;
+    } else {
+        if (window.location.href.includes("Compare")) {
+            alert('Please select 2 options to compare');
+        }
+    }
+}
+

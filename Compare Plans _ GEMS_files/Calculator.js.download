@@ -1,0 +1,329 @@
+﻿// Calculator functionality
+$("#hasDep").on('change keyup paste', function () {
+    var state = $('input[name="optradio"]:checked').val();
+    if (state === '2') {
+        $('.dependants').removeClass("hide");
+    }
+});
+
+$("#hasNoDep").on('change keyup paste', function () {
+    var state = $('input[name="optradio"]:checked').val();
+    if (state === '1') {
+        $('.dependants').addClass("hide");
+    }
+});
+
+$("#txtAdultDependants").on('change keyup paste', function () {
+    if (parseInt($("#txtAdultDependants").val()) < 0) {
+        $("#txtAdultDependants").val("0");
+    }
+});
+
+if ($.fn.datetimepicker) {
+    $('#datetimepicker').datetimepicker({
+        pickTime: false
+    });
+}
+
+$("#txtChildDependants").on('change keyup paste', function () {
+    if (parseInt($("#txtChildDependants").val()) < 0) {
+        $("#txtChildDependants").val("0");
+    }
+});
+
+$("#btnMinusAdult").on('click', function () {
+    var currentvalue = parseInt($("#txtAdultDependants").val());
+    if (currentvalue > 0) { currentvalue = currentvalue - 1; }
+    $("#txtAdultDependants").val(currentvalue.toString());
+});
+
+$("#btnPlusChild").on('click', function () {
+    var currentvalue = parseInt($("#txtChildDependants").val());
+    currentvalue = currentvalue + 1;
+    $("#txtChildDependants").val(currentvalue.toString());
+});
+
+$("#btnMinusChild").on('click', function () {
+    var currentvalue = parseInt($("#txtChildDependants").val());
+    if (currentvalue > 0) { currentvalue = currentvalue - 1; }
+    $("#txtChildDependants").val(currentvalue.toString());
+});
+
+$("#btnPlusAdult").on('click', function () {
+    var currentvalue = parseInt($("#txtAdultDependants").val());
+    currentvalue = currentvalue + 1;
+    $("#txtAdultDependants").val(currentvalue.toString());
+});
+
+$("#btnMainCalculator").on('click', function () {
+    var salary = $("#salaryVal").val();
+    var startDateVal = $("#startDateVal").val();
+    if (salary.length > 0 && startDateVal.length > 0) {
+        $('#btnMainCalculator').removeClass('disabled');
+    } else if (salary.length < 1 || startDateVal.length < 1) {
+        $('#btnMainCalculator').addClass('disabled');
+        return false;
+    }
+});
+
+
+$("#btnCalculator").on('click', function () {
+    var salary = $("#salaryVal").val();
+    var startDateVal = $("#startDateVal").val();
+    if (salary.length > 0 && startDateVal.length > 0) {
+        $('#btnCalculator').removeClass('disabled');
+    } else if (salary.length < 1 || startDateVal.length < 1) {
+        $('#btnCalculator').addClass('disabled');
+        return false;
+    }
+    var redirectUrl = $("#btnCalculator").data("url");
+    var salaryVal = $('#salaryVal').val();
+    var AdultDependants;
+    var ChildDependants;
+    var Profile;
+    if ($('input[name="optradio"]:checked').val() == "1") {
+        AdultDependants = "0";
+        ChildDependants = "0";
+    }
+    else {
+
+        AdultDependants = $('#txtAdultDependants').val();
+        ChildDependants = $('#txtChildDependants').val();
+    }
+    var PricingFolderId = $("#CurrentYear").val();
+    var profileDate = $("#startDateVal").val();
+    if ($('input[name="tccradio"]:checked').val() == "on" || $('input[name="tccradio"]:checked').val() == "1") {
+        Profile = "3";
+    }
+    else {
+        if (new Date(profileDate) <= new Date("06/30/2006")) {
+            Profile = "1";
+        }
+        else {
+            Profile = "2";
+        }
+    }
+
+    redirectUrl = redirectUrl + "?SalaryVal=" + salaryVal + "&AdultDependants=" + AdultDependants + "&ChildDependants=" + ChildDependants + "&PricingFolderId=" + PricingFolderId + "&Profile=" + Profile + "&profileData=" + profileDate + "&PastEmployerContribution=0";
+    window.location.replace(redirectUrl);
+
+});
+
+function postTopAPI() {
+    // var  formData = "name=ravi&age=31";  //Name value Pair
+    //   or
+    // var formData = {name:"ravi",age:"31"}; //Array 
+
+    var formData = {
+        "tanzanite": "tanzanite",
+		"topaz": "topaz",
+        "ruby": "ruby",
+        "onyx": "onyx",
+        "emerald": "emerald",
+        "emerald-value": "emerald-value",
+        "beryl": "beryl"
+    }
+    var Profile = "1";
+    var jsonRequest = { 'SalaryVal': '', 'AdultDependants': '', 'ChildDependants': '', 'PricingFolderId': '', 'Profile': '', 'PastEmployerContribution': '' };
+    jsonRequest.SalaryVal = $('#salaryVal').val();
+    var PricingFolderId = $("#CurrentYear").val();
+    var profileDate = $("#startDateVal").val();
+    if ($('input[name="optradio"]:checked').val() == "1") {
+        jsonRequest.AdultDependants = "0";
+        jsonRequest.ChildDependants = "0";
+    }
+    else {
+
+        jsonRequest.AdultDependants = $('#txtAdultDependants').val();
+        jsonRequest.ChildDependants = $('#txtChildDependants').val();
+    }
+    if ($('input[name="tccradio"]:checked').val() == "on" || $('input[name="tccradio"]:checked').val() == "1") {
+        Profile = "3";
+    }
+    else {
+        if (new Date(profileDate) <= new Date("06/30/2006")) {
+            Profile = "1";
+        }
+        else {
+            Profile = "2";
+        }
+    }
+    jsonRequest.PastEmployerContribution = $("#txtPastEmployerContribution").val();
+    jsonRequest.PricingFolderId = PricingFolderId;
+    jsonRequest.Profile = Profile;
+    calculateResult(jsonRequest);
+
+}
+
+
+$(document).ready(function () {
+    if (window.location.href.includes("Calculator")) {
+        postCalculateData(getUrlVars())
+    }
+});
+function postCalculateData(request) {
+
+    var formData = {
+        "tanzanite": "tanzanite",
+		"topaz": "topaz",
+        "ruby": "ruby",
+        "onyx": "onyx",
+        "emerald": "emerald",
+        "emerald-value": "emerald-value",
+        "beryl": "beryl"
+    }
+
+    var jsonRequest = { 'SalaryVal': '', 'AdultDependants': '', 'ChildDependants': '', 'PricingFolderId': '', 'Profile': '','PastEmployerContribution':'' };
+    jsonRequest.SalaryVal = request.SalaryVal;
+    jsonRequest.AdultDependants = request.AdultDependants;
+    jsonRequest.ChildDependants = request.ChildDependants;
+    jsonRequest.PricingFolderId = request.PricingFolderId;
+    jsonRequest.Profile = request.Profile;
+    jsonRequest.PastEmployerContribution = request.PastEmployerContribution
+
+
+    $('#salaryVal').val(request.SalaryVal);
+    $('#startDateVal').val(request.profileData);
+    if (request.ChildDependants > "0") {
+        $("#hasDep").prop("checked", true);
+        $('#txtAdultDependants').val(request.AdultDependants);
+        $('#txtChildDependants').val(request.ChildDependants);
+        $('.dependants').removeClass("hide");
+    }
+    else {
+        $('#txtAdultDependants').val("0");
+        $('#txtChildDependants').val("0");
+        $('.dependants').addClass("hide");
+    }
+    if (request.Profile != "3") {
+        $("#hasNoTCC").prop("checked", true);
+    }
+    if (jsonRequest.SalaryVal != undefined) {
+        calculateResult(jsonRequest);
+    }
+}
+
+function calculateResult(jsonRequest) {
+    $.ajax({
+        url: "/api/Calculator/CalculateResult",
+        type: "POST",
+        data: JSON.stringify(jsonRequest),
+        contentType: "application/json; charset=utf-8",
+        success: function (data) {
+            var objData = JSON.parse(data);
+
+            $('.tanzanite-one-text-TotalContribution').text("R" + objData[0].TotalContribution);
+            $('.beryl-text-TotalContribution').text("R" + objData[1].TotalContribution);
+			$('.topaz-text-TotalContribution').text("R" + objData[2].TotalContribution);
+            $('.ruby-text-TotalContribution').text("R" + objData[3].TotalContribution);
+            $('.emerald-value-text-TotalContribution').text("R" + objData[4].TotalContribution);
+            $('.emerald-text-TotalContribution').text("R" + objData[5].TotalContribution);
+            $('.onyx-text-TotalContribution').text("R" + objData[6].TotalContribution);
+
+            $('.tanzanite-one-text-EmployeeContribution').text("R" + objData[0].MemberContribution);
+            $('.beryl-text-EmployeeContribution').text("R" + objData[1].MemberContribution);
+			$('.topaz-text-EmployeeContribution').text("R" + objData[2].MemberContribution);
+            $('.ruby-text-EmployeeContribution').text("R" + objData[3].MemberContribution);
+            $('.emerald-value-text-EmployeeContribution').text("R" + objData[4].MemberContribution);
+            $('.emerald-text-EmployeeContribution').text("R" + objData[5].MemberContribution);
+            $('.onyx-text-EmployeeContribution').text("R" + objData[6].MemberContribution);
+
+            $('.tanzanite-one-text-EmployerContribution').text("R" + objData[0].EmployerContribution);
+            $('.beryl-text-EmployerContribution').text("R" + objData[1].EmployerContribution);
+			$('.topaz-text-EmployerContribution').text("R" + objData[2].EmployerContribution);
+            $('.ruby-text-EmployerContribution').text("R" + objData[3].EmployerContribution);
+            $('.emerald-value-text-EmployerContribution').text("R" + objData[4].EmployerContribution);
+            $('.emerald-text-EmployerContribution').text("R" + objData[5].EmployerContribution);
+            $('.onyx-text-EmployerContribution').text("R" + objData[6].EmployerContribution);
+        }
+    });
+}
+function getUrlVars() {
+    var vars = [], hash;
+    var hashes = window.location.href.slice(window.location.href.indexOf('?') + 1).split('&');
+    for (var i = 0; i < hashes.length; i++) {
+        hash = hashes[i].split('=');
+        vars.push(hash[0]);
+        vars[hash[0]] = hash[1];
+    }
+    return vars;
+}
+
+
+$(document).ready(function () {
+    $(function () {
+        var pastEmployerContribution;
+
+        if ($("#txtPastEmployerContribution").val() != undefined && $("#txtPastEmployerContribution").val().length > 0) {
+            pastEmployerContribution = $("#txtPastEmployerContribution").val();
+        }
+
+        $("#txtPastTotalContribution").on('change keyup paste', function () {
+            var totalContribution = parseInt($("#txtPastTotalContribution").val());
+            var employeeContribution = totalContribution * 1 / 3;
+            var employerContribution = totalContribution * 2 / 3;
+            if (employerContribution > 1014) { employerContribution = 1014; }
+            $("#txtPastEmployeeContribution").val(employeeContribution.toFixed(0));
+            $("#txtPastEmployerContribution").val(employerContribution.toFixed(0));
+        });
+
+        $("#txtPastEmployeeContribution").on('change keyup paste', function () {
+            var employeeContribution = parseInt($("#txtPastEmployeeContribution").val());
+            var employerContribution = employeeContribution * 2;
+            var totalContribution = employeeContribution + employerContribution;
+            if (employerContribution > 1014) { employerContribution = 1014; }
+            $("#txtPastTotalContribution").val(totalContribution.toFixed(0));
+            $("#txtPastEmployerContribution").val(employerContribution.toFixed(0));
+        });
+
+       
+
+        flatpickr('#startDateVal', {
+            dateFormat: 'd/m/Y',
+            maxDate: 'today',
+            disableMobile: true,
+            onOpen: function(selectedDates, dateStr, instance) {
+                var updatePosition = function() {
+                    var rect = instance.input.getBoundingClientRect();
+                    var cal = instance.calendarContainer;
+                    cal.style.position = 'fixed';
+                    cal.style.zIndex = '9999';
+                    cal.style.top = (rect.bottom + 4) + 'px';
+                    cal.style.left = rect.left + 'px';
+                };
+                // Run after flatpickr's own _positionCalendar() call
+                setTimeout(updatePosition, 0);
+                // Re-anchor below input on scroll
+                instance._scrollHandler = updatePosition;
+                window.addEventListener('scroll', instance._scrollHandler, true);
+            },
+            onClose: function(selectedDates, dateStr, instance) {
+                if (instance._scrollHandler) {
+                    window.removeEventListener('scroll', instance._scrollHandler, true);
+                    delete instance._scrollHandler;
+                }
+            },
+            onChange: function(selectedDates, dateStr, instance) {
+                var date = selectedDates[0];
+                $('#startDateVal').trigger({
+                    type: 'dp.change',
+                    date: { _d: date }
+                });
+            }
+        });
+        $('#startDateVal').on('dp.change', function (e) {
+            console.log(e.date._d);
+            var userDate = new Date(e.date._d);
+            var checkDate = new Date('2006-06-30');
+            console.log(checkDate);
+            console.log(userDate);
+            if (userDate < checkDate) {
+                console.log('Date is before 30 June 2006');
+                $('.medical-aid').removeClass("hide");
+            } else if (userDate > checkDate) {
+                console.log('Date is after 30 June 2006');
+                $('.medical-aid').addClass("hide");
+            }
+        })
+    });
+});

@@ -1,0 +1,31 @@
+//$('#myModal').modal({ backdrop: 'static', keyboard: false })
+
+//function closeModal() {
+//    $('#myModal').modal('toggle').hide();
+//}
+var gemsNewsIFRAMEEl = document.getElementById('gemsNewsIFRAME');
+var iframeSrc = gemsNewsIFRAMEEl ? gemsNewsIFRAMEEl.src : null;
+function showIframe() {
+    $('#iframeModal').modal('show');
+}
+function showGEMSNewsIframe() {
+    $('#iframeModal').modal('show');
+	if(iframeSrc!=null){
+		document.getElementById('gemsNewsIFRAME').src =iframeSrc;
+	}
+}
+
+function deleteGEMSNewsIframe() {
+    document.getElementById('gemsNewsIFRAME').src = '';
+}
+
+// add below on close modal
+const close = document.querySelectorAll('.close');
+close.forEach(function (el) {
+    el.addEventListener('click', function (e) {
+        const phase2vaccinationIframe = document.getElementById('phase2vaccinationIframe');
+        if (phase2vaccinationIframe) {
+            phase2vaccinationIframe.src = '';
+        }
+    });
+});

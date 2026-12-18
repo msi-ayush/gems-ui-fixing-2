@@ -1,0 +1,30 @@
+// Toggle chevron icon between up/down on Bootstrap collapse events
+// Bootstrap 5 handles the default chevron via CSS (.accordion-button.collapsed).
+// This also supports a custom <span> icon inside .accordion-header if present.
+function toggleChevron(e) {
+  const panelHeading = e.target.previousElementSibling;
+  if (panelHeading && panelHeading.classList.contains('accordion-header')) {
+    const span = panelHeading.querySelector('span');
+    if (span) {
+      span.classList.toggle('glyphicon-chevron-down');
+      span.classList.toggle('glyphicon-chevron-up');
+    }
+  }
+}
+
+// Toggle yellow border on the panel heading when collapse is shown/hidden
+function toggleYellowBorder(e) {
+  const panelHeading = e.target.previousElementSibling;
+  if (panelHeading && panelHeading.classList.contains('accordion-header')) {
+    panelHeading.classList.toggle('active-panel');
+  }
+}
+
+const accordion = document.getElementById('accordion');
+
+if (accordion) {
+    accordion.addEventListener('hidden.bs.collapse', toggleChevron);
+    accordion.addEventListener('shown.bs.collapse',  toggleChevron);
+    accordion.addEventListener('hidden.bs.collapse', toggleYellowBorder);
+    accordion.addEventListener('shown.bs.collapse',  toggleYellowBorder);
+}

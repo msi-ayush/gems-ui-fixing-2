@@ -1,0 +1,42 @@
+var eventData = [
+  // {
+  //   "date": "2020-10-01",
+  //   "badge": true,
+  //   "title": "Example 1"
+  // },
+  // {
+  //   "date": "2020-10-16",
+  //   "badge": true,
+  //   "title": "Example 2"
+  // },
+  // {
+  //   "date": "2020-10-18",
+  //   "badge": true,
+  //   "title": "GEMS AGM"
+  // }
+];
+var items = [];
+$.each(eventData, function (i, item) {
+  items.push(
+    '<li>' +
+    '<a href="' + item.date + '">' + item.title + '</a>' +
+    '</li>');
+});
+$('#latestList').append(items.join(''));
+$(document).ready(function () {
+  $("#demo").zabuto_calendar({
+    data: eventData,
+    today: true,
+  });
+});
+
+const monthNames = ["January", "February", "March", "April", "May", "June",
+  "July", "August", "September", "October", "November", "December"
+];
+var d = new Date();
+var day = d.getDate();
+var month = monthNames[d.getMonth()];
+var year = d.getFullYear();
+
+$("#todaysDate").html('<span class="day pull-left">' + day + '</span><span class="monthYear pull-right">' + month + ' ' + year + '</span>');
+//document.getElementById("todaysDate").innerHTML = '<span class="day pull-left">' + day + '</span><span class="monthYear pull-right">' + month + ' ' + year + '</span>';

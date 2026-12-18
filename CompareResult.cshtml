@@ -1,0 +1,45 @@
+﻿@using Gems.Feature.Compare.Model
+@using Sitecore.Mvc
+@inherits Glass.Mapper.Sc.Web.Mvc.GlassView<IEnumerable<CompareResultViewModel>>
+
+@if (!Request.QueryString.Count.Equals(0))
+{
+    if (Model != null)
+    {
+        <div class="container">
+
+            <div class="row spacer-30">
+                @foreach (var compareResult in Model)
+                {
+                    <div class="col-md-6 mx-auto">
+                        <div class="card" style="width: 100%">
+                            @*<img class="card-img-top" src="../../img/emerald.png">*@
+                            @RenderImage(compareResult, x => x.compareResultModel.CompareResultImage, new { @class = "card-img-top" })
+                            <div class="gems-border"></div>
+                            <div class="start-price start-price-@compareResult.compareResultModel.Header.Replace(' ', '-').ToLower()" style="font-weight: bold;">
+                                <h3>@Editable(compareResult, x => x.compareResultModel.QuatedAmount)</h3>
+                            </div>
+                            <div class="card-body compare">
+                                @Editable(compareResult, x => x.compareResultModel.CompareResult)
+                            </div>
+                        </div>
+                    </div>
+                }
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="compare-buttons spacer-30">
+                            @Html.Sitecore().Placeholder("OtherLinks")
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="spacer-30"></div>
+            </div>
+        </div>
+    }
+}
+else
+{
+    Response.Redirect("~/compare");
+}

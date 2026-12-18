@@ -1,0 +1,309 @@
+.mobile_view_breadcrumb {
+    position: sticky;
+    top: 75px;
+    z-index: 1;
+    margin-top: 50px !important;
+    transition: all 0.4s ease;
+    overflow: hidden;
+}
+
+
+/*xs sm md lg xl 2xl*/
+@media (orientation:portrait) and ((min-width: 320px) or (min-width: 360px) or (min-width: 390px) or (min-width: 475px) or (min-width: 640px) or (min-width: 768px) or (min-width: 1280px) or (min-width: 1024px) or (min-width: 1536px)){
+
+/* product pages */
+    .mobile-plan-body {
+        padding: 30px 60px 30px 60px !important;
+    }
+    .mobile-plan-body span:first-child {
+        font-size: 16px !important;
+        font-weight: bolder;
+        display:inline-block;
+        padding-bottom: 8px;
+    }
+    .mobile-product-action-buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+    .mobile-plan-left {
+        padding: 30px 60px 30px 60px !important;
+        box-shadow: none !important;
+    }
+    .mobile-product-emerald-value h1,
+    .mobile-product-tanzanite-one h1,
+    .mobile-product-beryl h1,
+    .mobile-product-ruby h1,
+    .mobile-product-emerald h1,
+    .mobile-product-onyx h1
+    {
+        font-size: 32px !important;
+    }
+    img.mobile-plan-logo {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 0px !important;
+        padding-block: 15px;
+    }
+    .mobile-img-responsive {
+        width: auto !important;
+    }
+    p.mobile-side-list {
+        justify-content: center !important;
+    }
+    .mobile-product_information_text {
+        margin-block: 16px !important;
+    }
+    .mobile-table-wrap {
+        box-shadow: none !important;
+        margin-right: 30px !important;
+    }
+    .mobile-image-section {
+        width: 100% !important;
+    }
+    .mobile-table-section {
+        margin-top: 20px !important;
+        margin-bottom: 30px !important;
+    }
+    .mobile-product-list{
+        display: grid;
+        grid-template-columns: auto auto auto;
+        row-gap: 30px;
+        margin-bottom:30px;
+    }
+    .mobile-calculator-section {
+        padding-bottom: 8px !important;
+    }
+
+
+
+    /*GEMS Title Bar - logo, info-centre and search icons*/
+    .mobile_title_bar{
+        display: flex;
+        flex-direction: column;
+    }
+
+    /*region Banner*/
+    /* Banner will be resized/proportioned to fit. */
+    .mobile_banner { height: 20% !important; }
+
+    /* Heading will be resized/proportioned to fit. */
+    .mobile_heading > h1{
+        font-size: x-large !important;
+    }
+
+    /*endregion Banner*/
+
+
+    /*region careers*/
+    /*
+        25. Career & Opportunity  - Image that is in the middle of the page is too stretched both on portrait and landscape view.
+
+        Aspect Ratio : object-fit params...
+            contain : scales down to container
+            cover : scales to cover the whole container, clipping might occur.
+            scale-down : scales down original size of the image.
+            fill : scales to fill the container.
+    */
+    .careers_left_image{
+        object-fit: fill;
+    }
+
+    /* added a little padding on the text section,; for readability purposes */
+    .careers_life_at_gems_text_section{
+        margin: 2% !important;
+    }
+
+    /* Paragraphs will have proportional margins around the text. */
+    .mobile_paragraph {
+        margin: 5% !important;
+    }
+    /*endregion careers*/
+
+
+    /*region newsletter*/
+    /*37. About GEMS>> Member Newsletters - when clicking on view, only image is displayed (without information)*/
+    .newsletter_tariff_button:not(.pull-right) {display: none !important;}
+    .newsletter_card {margin-bottom: 2% !important;}
+    /*endregion newsletter*/
+
+    /*region About GEMS Overview Page*/
+    .about_gems_overview_introduction_text_on_mobile {
+        padding-inline: 10px;
+    }
+    /*
+    About Gems >> overview >> Our Vision Icon and Text Resizing
+    */
+    .overview_container_fluid{
+        align-self: center;
+        display: flex;
+        flex-wrap:wrap;
+    }
+    .overview_content_inline_container{
+        grid-template-columns: auto auto;
+        margin-bottom: 5%;
+        display: grid;
+    }
+    .overview_content_inline_container > .icon{
+        max-width: 100px !important;
+        object-fit: fill !important;
+        padding-top: 10%;
+        align-self: self-start;
+    }
+    /*endregion About GEMS Overview Page*/
+
+
+    /*region our board exco*/
+    /* 19. Board of Trustees - When you click on it and view ipad on landscape images appear ok but when you turn the ipad to view on portrait the images of Executives gets cut*/
+    .board_container{
+         display: grid;
+         grid-template-columns: auto auto;
+         grid-template-rows: auto ;
+    }
+    .board_person, .board_exc_person{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    .board_exc_person > img{
+        object-fit: fill;
+        max-width: 50% !important;
+        align-self: center;
+    }
+    .board_exc_person > p {
+        margin-top: 0.5% !important;;
+    }.board_exc_person > h6 {
+        padding-top: 0.5% !important;;
+    }
+    .board_person > img{
+        object-fit: fill;
+        max-width: 25% !important;
+        align-self: center;
+    }
+    .board_person > p {
+        margin-top: 0.5%;
+    }
+    .principal-officer,
+    .principal-officers {
+        height: 400px;
+        margin-bottom: 30px !important;
+    }
+    .add-shadow {
+        box-shadow: none !important;
+    }
+    .add-shadow > img {
+        object-fit: fill;
+        aspect-ratio: 1;
+    }
+    /*endregion our board exco*/
+
+    /*region governance*/
+    /*
+        27. About Gems>>Governance>>Clinical Governance and Administration Committee - on landscape view scrolling down to More gems committees
+        "Read more buttons are not aligned for Finance and Investment Committee (FIC) Read more button is not displaying
+    */
+    .governance_spacer {
+        margin-bottom: 20px !important;
+    }
+    .governance_card_spacer {
+        margin-bottom: 20px !important;
+    }
+
+    .provider-card-height {
+       margin-bottom: 16px !important;
+    }
+    /*endregion governance*/
+
+
+    /*region information fraud*/
+    /* .intro */
+    .information_fraud_intro > div > div { margin-left: 0px !important; }
+    .information_fraud_intro > div > div > h3, p { margin-left: 0 !important; }
+
+    /* iPad.css -> affected this element, just a rectification */
+    .information_fraud_card_max_width:has(.img-responsive) { max-width: 100% !important;}
+
+     /* Added some margin to the cards */
+    .information_fraud_card { margin: 30px 0; }
+
+    /* resolved the blur on the card image. */
+    .information_fraud_card > div > .img-responsive{ object-fit: cover; }
+    /*endregion information fraud*/
+
+
+    /*region homepage*/
+    /* compare-buttons spacer-30 */
+    div.calculate_compare_wrapper {
+        display: flex;
+        flex-flow: row;
+        align-items:center;
+    }
+
+    /*
+    3. Home Page>> welcome page >> Scroll down to the end the QR Code is way too big
+    4. Home page >> Get it on Google play - not clickable
+    5. Home page >> Download on the APP Store not clickable
+    */
+    div.app-download{ /* 2 by 2  grid-container housing the qr-code and app store buttons*/
+        display:flex;
+        flex-flow: row wrap;
+        justify-content: space-around;
+        align-items:center;
+        padding: 8px;
+	    /* border: 2px solid green; /* For view test purposes */
+    }
+    .mobile_store_layout:has(.store-buttons){ /* 1 by 2  grid-container housing app store buttons in column layout*/
+        display:grid;
+        grid-template-columns: auto auto;
+	    padding:8px;
+	    /* border: 2px solid red; /* For view test purposes */
+    }
+    /*
+    6. Home page >> The QR is too stretched and appear blur ( Landscape view)
+    */
+    .mobile_store_layout:has(.img-responsive){ /* resize the app store buttons by a width factor of 50% */
+        max-width: 50%;
+    }
+    #qrcode {
+        width:120px;
+        object-fit: contain;
+    }
+	
+.mobile-member-newsletter-container {
+    display:flex;
+}
+
+.mobile-member-newsletter-view,
+.mobile-member-newsletter-download{
+    width:50%;
+}
+    /*endregion homepage*/
+
+    /*http://wwwqa.cm.cms.gems.gov.za/About-Gems/CSI-Gallery*/
+    .mobile_csi_gallery_container {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+    }
+}
+
+/*landscape*/
+@media (orientation:landscape) and ((min-width: 1014px)){
+    .landscape_provider_card_height {
+        height: 350px !important;
+    }
+}
+@media (orientation:portrait) and ((min-width: 640px) or (min-width: 768px) or (min-width: 1280px) or (min-width: 1024px) or (min-width: 1536px)){
+    /*This resolves the stacking issue on iPad Air and devices larger than it*/
+    .principal-officer,
+    .principal-officers {
+        height: 800px !important;
+    }
+}
+
+.overview-mobile-green-part {
+    height: 100% !important;
+}
+.tariff_button_link:hover {
+    cursor: pointer;
+}

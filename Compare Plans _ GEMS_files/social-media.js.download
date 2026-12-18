@@ -1,0 +1,10 @@
+$('.social-box').mouseenter(function () {
+    $(this).animate({
+        'padding-right': '25'
+    }, 'medium');
+});
+$('.social-box').mouseleave(function () {
+    $(this).animate({
+        'padding-right': '6'
+    }, 'medium');
+});

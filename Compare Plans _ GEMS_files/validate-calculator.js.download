@@ -1,0 +1,42 @@
+var salaryVal = '';
+var startDateVal = '';
+
+$("#startDateVal").on('change keyup paste', function () {
+  startDateVal = $("#startDateVal").val();
+})
+
+$('#salaryVal').keyup(function() {
+  var salary = $("#salaryVal").val();
+  var startDateVal = $("#startDateVal").val();
+  if(salary.length > 0 && startDateVal.length > 0) {
+    $('#btnCalculator').removeClass('disabled');
+      $('#btnMainCalculator').removeClass('disabled');
+  } else if (salary.length < 1 || startDateVal.length < 1) {
+    $('#btnCalculator').addClass('disabled');
+      $('#btnMainCalculator').addClass('disabled');
+  }
+ });
+
+$('#startDateVal').on('dp.change', function (e) {
+    var salary = $("#salaryVal").val();
+    var startDateVal = $("#startDateVal").val();
+    if (salary.length > 0 && startDateVal.length > 0) {
+        $('#btnCalculator').removeClass('disabled');
+        $('#btnMainCalculator').removeClass('disabled');
+    } else if (salary.length < 1 || startDateVal.length < 1) {
+        $('#btnCalculator').addClass('disabled');
+        $('#btnMainCalculator').addClass('disabled');
+    }
+})
+
+ $('#startDateVal').keyup(function() {
+  var salary = $("#salaryVal").val();
+  var startDateVal = $("#startDateVal").val();
+  if(salary.length > 0 && startDateVal.length > 0) {
+    $('#btnCalculator').removeClass('disabled');
+      $('#btnMainCalculator').removeClass('disabled');
+  } else if (salary.length < 1 || startDateVal.length < 1) {
+    $('#btnCalculator').addClass('disabled');
+      $('#btnMainCalculator').addClass('disabled');
+  }
+ });
